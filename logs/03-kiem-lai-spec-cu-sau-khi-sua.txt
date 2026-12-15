@@ -1,0 +1,7 @@
+﻿ĐẠT    | TC1a | Sen 09:00-11:00 (2h) | phải thấy: thành công | thấy: HTTP 201
+ĐẠT    | TC1b | Sen 09:00-11:01 (2h01) | phải thấy: từ chối | thấy: HTTP 400 "Phòng Sen dài tối đa 2 giờ"
+ĐẠT    | TC2a | Sen 09:00-09:15 (15 phút) | phải thấy: thành công | thấy: HTTP 201
+ĐẠT    | TC2b | Sen 09:00-09:14 (14 phút) | phải thấy: từ chối | thấy: HTTP 400 "Mỗi lịch cần dài ít nhất 15 phút"
+ĐẠT    | TC3 | Đổi giờ lịch 10:00-11:00 thành 08:00-12:00 (4h) | phải thấy: từ chối, lịch cũ giữ nguyên | thấy: HTTP 400 "Phòng Sen dài tối đa 2 giờ"; lịch hiện có: 10:00-11:00
+
+Tổng: 5/5 đạt

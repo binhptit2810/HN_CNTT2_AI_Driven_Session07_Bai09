@@ -1,0 +1,31 @@
+﻿diff --git "a/..\\ex09\\app\\server\\duration.js" "b/app\\server\\duration.js"
+index 83fc94a..e1b88cf 100644
+--- "a/..\\ex09\\app\\server\\duration.js"
++++ "b/app\\server\\duration.js"
+@@ -1,14 +1,23 @@
+ export const MIN_MINUTES = 15;
+-export const MAX_MINUTES = 120;
++export const DEFAULT_MAX_MINUTES = 120;
++
++// Giới hạn tối đa theo mã phòng (spec v2). Phòng không có trong bảng dùng mức mặc định.
++// 3 = Phòng Mai (đào tạo). Phòng Sen (1) và Phòng Trúc (2) giữ 2 giờ.
++const MAX_MINUTES_BY_ROOM = {3: 240};
++
++export const getMaxMinutes = (roomId) => MAX_MINUTES_BY_ROOM[Number(roomId)] ?? DEFAULT_MAX_MINUTES;
+ 
+ const toMinutes = (time) => {
+   const [hours, minutes] = time.split(':').map(Number);
+   return hours * 60 + minutes;
+ };
+ 
+-export function checkDuration(startTime, endTime) {
++const formatHours = (minutes) => `${minutes / 60} giờ`;
++
++export function checkDuration(roomId, roomName, startTime, endTime) {
+   const length = toMinutes(endTime) - toMinutes(startTime);
+   if (length < MIN_MINUTES) return 'Mỗi lịch cần dài ít nhất 15 phút';
+-  if (length > MAX_MINUTES) return 'Mỗi lịch dài tối đa 2 giờ';
++  const maxMinutes = getMaxMinutes(roomId);
++  if (length > maxMinutes) return `${roomName || 'Phòng này'} dài tối đa ${formatHours(maxMinutes)}`;
+   return null;
+ }

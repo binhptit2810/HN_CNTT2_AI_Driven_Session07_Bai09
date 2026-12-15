@@ -1,0 +1,16 @@
+﻿ĐẠT    | N1 | Phòng Mai đặt mới 4 giờ | phải thấy: thành công | thấy: HTTP 201
+ĐẠT    | N2 | Phòng Mai đặt mới 4 giờ 1 phút | phải thấy: từ chối, lời báo nêu 4 giờ | thấy: HTTP 400 "Phòng Mai dài tối đa 4 giờ"
+ĐẠT    | N3 | Phòng Sen đặt mới 2 giờ | phải thấy: thành công | thấy: HTTP 201
+ĐẠT    | N4 | Phòng Sen đặt mới 2 giờ 1 phút | phải thấy: từ chối, lời báo nêu 2 giờ | thấy: HTTP 400 "Phòng Sen dài tối đa 2 giờ"
+ĐẠT    | N5 | Phòng Trúc đặt mới 2 giờ 1 phút | phải thấy: từ chối | thấy: HTTP 400 "Phòng Trúc dài tối đa 2 giờ"
+ĐẠT    | N6 | Phòng Mai đặt mới 14 phút | phải thấy: từ chối (tối thiểu 15 phút) | thấy: HTTP 400 "Mỗi lịch cần dài ít nhất 15 phút"
+ĐẠT    | N7 | Phòng Sen đổi giờ thành 2 giờ 1 phút | phải thấy: từ chối, lịch cũ còn | thấy: HTTP 400 "Phòng Sen dài tối đa 2 giờ"; lịch hiện có: #6 10:00-11:00
+ĐẠT    | N8 | Phòng Sen đổi giờ thành đúng 2 giờ | phải thấy: thành công | thấy: HTTP 200
+ĐẠT    | N9 | Phòng Mai đổi giờ thành 4 giờ | phải thấy: thành công | thấy: HTTP 200
+ĐẠT    | N10 | Phòng Mai đổi giờ thành 4 giờ 1 phút | phải thấy: từ chối, lịch cũ còn (09:00-13:00) | thấy: HTTP 400 "Phòng Mai dài tối đa 4 giờ"; lịch hiện có: 09:00-13:00
+ĐẠT    | N11 | Phòng Mai đổi giờ thành 14 phút | phải thấy: từ chối (trước đây đổi giờ không kiểm) | thấy: HTTP 400 "Mỗi lịch cần dài ít nhất 15 phút"
+ĐẠT    | N12 | Lịch Sen 3 giờ đã có từ trước | phải thấy: vẫn hiển thị nguyên 09:00-12:00 | thấy: 09:00-12:00
+ĐẠT    | N13 | Đổi giờ lịch Sen 3 giờ cũ thành 2 giờ 30 | phải thấy: từ chối, lịch cũ còn nguyên 3 giờ | thấy: HTTP 400 "Phòng Sen dài tối đa 2 giờ"; lịch hiện có: 09:00-12:00
+ĐẠT    | N14 | Đổi giờ lịch Sen 3 giờ cũ thành 2 giờ | phải thấy: thành công | thấy: HTTP 200
+
+Tổng: 14/14 đạt

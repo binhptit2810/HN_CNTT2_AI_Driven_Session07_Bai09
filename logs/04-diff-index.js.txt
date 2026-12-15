@@ -1,0 +1,31 @@
+﻿diff --git "a/..\\ex09\\app\\server\\index.js" "b/app\\server\\index.js"
+index 63f1242..85d56e8 100644
+--- "a/..\\ex09\\app\\server\\index.js"
++++ "b/app\\server\\index.js"
+@@ -20,6 +20,8 @@ const BOOKING_SELECT = `
+   JOIN rooms r ON r.id = b.room_id
+ `;
+ 
++const roomNameOf = (roomId) => db.prepare('SELECT name FROM rooms WHERE id = ?').get(roomId)?.name;
++
+ createServer(async (request, response) => {
+   const url = new URL(request.url, 'http://localhost');
+   if (request.method === 'GET' && url.pathname === '/api/rooms') {
+@@ -44,7 +46,7 @@ createServer(async (request, response) => {
+     if (!roomId || !owner || !title || !date || !startTime || !endTime || endTime <= startTime) {
+       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
+     }
+-    const durationError = checkDuration(startTime, endTime);
++    const durationError = checkDuration(roomId, roomNameOf(roomId), startTime, endTime);
+     if (durationError) return send(response, 400, {error: durationError});
+     const clash = db
+       .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND cancelled_at IS NULL AND start_time < ? AND end_time > ?')
+@@ -85,6 +87,8 @@ createServer(async (request, response) => {
+     if (!existing) {
+       return send(response, 404, {error: 'Không tìm thấy'});
+     }
++    const durationError = checkDuration(existing.room_id, roomNameOf(existing.room_id), startTime, endTime);
++    if (durationError) return send(response, 400, {error: durationError});
+     const clash = db
+       .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND cancelled_at IS NULL AND id != ? AND start_time < ? AND end_time > ?')
+       .get(existing.room_id, existing.date, id, endTime, startTime);
